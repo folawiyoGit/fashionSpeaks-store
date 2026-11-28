@@ -92,6 +92,45 @@
                     </table>
                 </div>
             </section>
+            <section class="panel" id="apiPanel">
+                <div class="panel-head">
+                    <h2>Products from the API</h2>
+                    <button type="button" class="secondary-btn" id="loadApiBtn">Load products from DummyJSON</button>
+                </div>
+                <p class="panel-note">Browse the sample fashion products on dummyjson.com, then add the ones you want to
+                    your
+                    inventory.</p>
+
+                <div class="admin-toolbar" id="apiToolbar" hidden>
+                    <input type="search" id="apiSearch" placeholder="Search API products"
+                        aria-label="Search API products">
+                    <select id="apiCategoryFilter" aria-label="Filter API products by category"></select>
+                    <button type="button" class="primary-btn" id="addAllApi">Add all shown</button>
+                </div>
+
+                <p class="form-message" id="apiMessage" role="alert"></p>
+                <p class="result-count" id="apiCount"></p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="apiTableBody">
+                            <tr class="empty-row">
+                                <td colspan="6">Click "Load products from DummyJSON" to see them here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
         </main>
     </div>
@@ -196,6 +235,7 @@
     <script type="module" src="../js/guard.js"></script>
     <script type="module" src="../js/products.js"></script>
     <script type="module" src="../js/dummy-import.js"></script>
+    <script type="module" src="../js/api-products.js"></script>
 
 </body>
 

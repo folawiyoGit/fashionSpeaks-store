@@ -158,12 +158,6 @@ a {
     margin-bottom: 28px;
 }
 
-.hero {
-    background:
-        linear-gradient(0deg, rgba(43, 29, 20, 0.92) 0%, rgba(43, 29, 20, 0.55) 60%, rgba(43, 29, 20, 0.2) 100%),
-        url("images/hero-model.jpg") 75% center / cover,
-        var(--espresso);
-}
 
 /* the fade used by every rotating line */
 .rotator {
@@ -1315,6 +1309,13 @@ select option {
     .featured {
         padding-left: 20px;
         padding-right: 20px;
+    }
+
+    .hero {
+        background:
+            linear-gradient(0deg, rgba(43, 29, 20, 0.92) 0%, rgba(43, 29, 20, 0.55) 60%, rgba(43, 29, 20, 0.2) 100%),
+            url("images/hero-model.jpg") 75% center / cover,
+            var(--espresso);
     }
 
     .footer-grid {
