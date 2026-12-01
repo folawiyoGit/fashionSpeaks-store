@@ -817,11 +817,6 @@ a.secondary-btn {
         padding: 10px 8px;
     }
 
-    th,
-    td {
-        overflow-wrap: anywhere;
-    }
-
     .admin-toolbar input,
     .admin-toolbar select {
         width: 100%;
@@ -830,5 +825,126 @@ a.secondary-btn {
 
     .sidebar-brand span {
         display: none;
+    }
+}
+
+/* ---------- TABLES ON PHONES ---------- */
+@media (max-width: 800px) {
+
+    /* keep every word whole: one line per cell, and the table scrolls sideways in its box */
+    th,
+    td {
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    /* except the first column (names), which may wrap between words */
+    .table-wrap td:first-child {
+        white-space: normal;
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 640px) {
+
+    /* the column titles are not needed once each row is a card */
+    .stack thead {
+        display: none;
+    }
+
+    .stack,
+    .stack tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .stack tr {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 8px 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--beige);
+    }
+
+    .stack tr.empty-row {
+        display: block;
+    }
+
+    .stack td {
+        display: block;
+        padding: 0;
+        border: none;
+        white-space: normal;
+    }
+
+    .stack .empty-row td {
+        padding: 24px 0;
+        text-align: center;
+    }
+
+    /* picture, name and category sit at the top */
+    .stack td:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        min-width: 0;
+    }
+
+    .stack td:nth-child(2) {
+        grid-column: 2;
+        font-weight: 700;
+    }
+
+    .stack td:nth-child(3) {
+        grid-column: 2;
+        color: var(--brown);
+        font-size: 0.85rem;
+    }
+
+    /* price, stock and the buttons each get a full-width line */
+    .stack td:nth-child(4),
+    .stack td:nth-child(5),
+    .stack td:nth-child(6) {
+        grid-column: 1 / -1;
+    }
+
+    .stack td:nth-child(4) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stack td:nth-child(4)::before,
+    .stack td:nth-child(5)::before {
+        color: var(--brown);
+        font-size: 0.85rem;
+    }
+
+    .stack td:nth-child(4)::before {
+        content: "Price";
+    }
+
+    .stack td:nth-child(5)::before {
+        content: "Stock";
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .stack td:nth-child(6) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .stack .thumb {
+        width: 64px;
+        height: 80px;
+    }
+
+    .stack .view-btn,
+    .stack .edit-btn,
+    .stack .delete-btn {
+        padding: 8px 14px;
+        margin-left: 0;
     }
 }
