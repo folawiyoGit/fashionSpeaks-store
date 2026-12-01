@@ -124,10 +124,10 @@ body.checking {
 /* ---------- DASHBOARD LAYOUT ---------- */
 .admin-layout {
     display: grid;
-    grid-template-columns: 240px 1fr;
-    /* fixed sidebar, main area takes the rest */
+    grid-template-columns: 240px minmax(0, 1fr);
     min-height: 100vh;
 }
+
 
 .sidebar {
     position: sticky;
@@ -201,6 +201,7 @@ body.checking {
 /* ---------- DASHBOARD CONTENT ---------- */
 .admin-main {
     padding: 40px;
+    min-width: 0;
 }
 
 .admin-top {
@@ -557,7 +558,7 @@ button.primary-btn {
 /* ---------- DASHBOARD ON SMALL SCREENS ---------- */
 @media (max-width: 800px) {
     .admin-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .sidebar {
@@ -762,4 +763,72 @@ a.secondary-btn {
 .cell-sub {
     color: var(--brown);
     font-size: 0.85rem;
+}
+
+/* ---------- ADMIN ON PHONES ---------- */
+@media (max-width: 800px) {
+    .admin-layout {
+        grid-template-columns: minmax(0, 1fr);
+        /* the real fix: lets the column shrink */
+    }
+
+    .admin-main {
+        min-width: 0;
+        padding: 20px 16px;
+    }
+
+    .admin-top {
+        flex-wrap: wrap;
+    }
+
+    .admin-top h1 {
+        font-size: 1.6rem;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* two cards per row */
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .panel-head {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .table-wrap {
+        max-width: 100%;
+    }
+
+    th,
+    td {
+        padding: 10px 8px;
+    }
+
+    th,
+    td {
+        overflow-wrap: anywhere;
+    }
+
+    .admin-toolbar input,
+    .admin-toolbar select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar-brand span {
+        display: none;
+    }
 }

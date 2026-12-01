@@ -1322,10 +1322,6 @@ select option {
         grid-template-columns: 1fr;
     }
 
-    .brand-banner {
-        padding: 64px 20px;
-    }
-
     .hero,
     .featured,
     .categories {
@@ -1381,5 +1377,30 @@ select option {
 
     .footer-grid {
         grid-template-columns: 1fr;
+    }
+        .welcome {
+        width: min(72%, 250px);
+        padding: 16px 16px 18px;
+    }
+
+    .welcome-logo {
+        width: 48px;
+        margin-bottom: 6px;
+    }
+
+    .welcome h2 {
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+    }
+
+    .welcome p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .welcome-close {
+        top: 2px;
+        right: 8px;
+        font-size: 1.3rem;
     }
 }

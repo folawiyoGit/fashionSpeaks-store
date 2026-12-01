@@ -55,12 +55,12 @@ active admins can change them, and only the owner can manage codes and admins.
 The pages use JavaScript modules, so they must be served, not double-clicked.
 1. Open the folder in VS Code and install the Live Server extension.
 2. Click **Go Live**.
-3. Open `http://localhost:5500` (or the address Live Server shows).
+3. Open `https://fashionspeaks-store.vercel.app/` (or the address Live Server shows).
 
 ## Try the admin area
 
 Registration needs an invite code from the owner.
-1. Ask the owner for a code, or use the demo code: `[demo code, revoked after review]`
+1. Ask the owner for a code, or use the demo code: `[FS-5SHVDHPF, revoked after review]`
 2. Open `/admin/register.html`, fill in the form with the code, and create an account.
 3. You land on the dashboard. Open **Products** to add, view, edit, delete and
    update stock, or load products from the API.
@@ -71,4 +71,4 @@ Checkout and orders, online payment, product image uploads.
 
 ## Author
 
-[Your name]. Built as a learning project, 2026.
+[Bello fola]. Built as a learning project, 2026.
