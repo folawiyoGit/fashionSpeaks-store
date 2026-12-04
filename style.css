@@ -35,6 +35,11 @@ h3 {
 
 a {
     color: inherit;
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
 }
 
 /* ---------- HEADER ---------- */
@@ -1378,7 +1383,8 @@ select option {
     .footer-grid {
         grid-template-columns: 1fr;
     }
-        .welcome {
+
+    .welcome {
         width: min(72%, 250px);
         padding: 16px 16px 18px;
     }
@@ -1403,4 +1409,45 @@ select option {
         right: 8px;
         font-size: 1.3rem;
     }
+}
+
+@media (max-width: 520px) {
+    .site-header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 8px 12px;
+    }
+
+    .brand {
+        order: 1;
+    }
+
+    .brand span {
+        display: inline;
+        font-size: 1.1rem;
+    }
+
+    .cart-btn {
+        order: 2;
+        padding: 6px 12px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+        font-size: 0.9rem;
+    }
+}
+
+.cart-drawer {
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.cart-drawer.open {
+    visibility: visible;
+    transition: transform 0.35s ease, visibility 0s;
 }

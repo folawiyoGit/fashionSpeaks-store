@@ -948,3 +948,122 @@ a.secondary-btn {
         margin-left: 0;
     }
 }
+
+/* ---------- DASHBOARD AND TEAM TABLES AS CARDS ON PHONES ---------- */
+@media (max-width: 640px) {
+    .cards thead {
+        display: none;
+    }
+
+    .cards,
+    .cards tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .cards tr {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--beige);
+    }
+
+    .cards tr:last-child {
+        border-bottom: none;
+    }
+
+    .cards td {
+        display: block;
+        padding: 0;
+        border: none;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .cards .empty-row td {
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    /* the first cell is the title of the card */
+    .cards td:first-child {
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    /* every other cell becomes a line: label on the left, value on the right */
+    .cards td:nth-child(n + 2) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+    }
+
+    .cards td:nth-child(n + 2)::before {
+        color: var(--brown);
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+
+    /* labels for the dashboard table */
+    .cards-dash td:nth-child(2)::before {
+        content: "Category";
+    }
+
+    .cards-dash td:nth-child(3)::before {
+        content: "In stock";
+    }
+
+    .cards-dash td:nth-child(4)::before {
+        content: "Status";
+    }
+
+    .cards-dash td:nth-child(5)::before {
+        content: "Price";
+    }
+
+    /* labels for the invite codes table */
+    .cards-codes td:nth-child(2)::before {
+        content: "For";
+    }
+
+    .cards-codes td:nth-child(3)::before {
+        content: "Created";
+    }
+
+    .cards-codes td:nth-child(4)::before {
+        content: "Status";
+    }
+
+    /* labels for the admins table */
+    .cards-admins td:nth-child(2)::before {
+        content: "Email";
+    }
+
+    .cards-admins td:nth-child(3)::before {
+        content: "Role";
+    }
+
+    .cards-admins td:nth-child(4)::before {
+        content: "Status";
+    }
+
+    /* the last cell of the Team tables holds buttons, not a value */
+    .cards-codes td:nth-child(5),
+    .cards-admins td:nth-child(5) {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+
+    .cards-codes td:nth-child(5)::before,
+    .cards-admins td:nth-child(5)::before {
+        content: none;
+    }
+
+    .cards .edit-btn,
+    .cards .delete-btn {
+        padding: 8px 14px;
+        margin-left: 0;
+    }
+}
